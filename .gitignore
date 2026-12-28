@@ -1,0 +1,14 @@
+# Private: keys, paired devices, logs, received files
+data/
+*.log
+.env
+
+# Built or downloaded
+node_modules/
+bin/
+obj/
+agent/app/
+agent/app-*/
+
+# Local backups
+*.before-*

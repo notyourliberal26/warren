@@ -1,0 +1,14 @@
+{
+  "name": "warren-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The hub that connects every device in the Warren.",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "code": "node server.js --code",
+    "test": "node --test"
+  },
+  "dependencies": { "ws": "^8.18.0" }
+}

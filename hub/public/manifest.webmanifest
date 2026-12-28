@@ -1,0 +1,1 @@
+{ "name": "Warren", "short_name": "Warren", "start_url": "/", "display": "standalone", "background_color": "#0f0b12", "theme_color": "#0f0b12", "icons": [{ "src": "/icon.png", "sizes": "any", "type": "image/png" }] }

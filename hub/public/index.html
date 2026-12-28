@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f0b12">
+<title>Warren</title>
+<link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="join" class="join" hidden>
+  <img class="logo" src="/img/wordmark.webp" alt="Warren" width="340">
+  <img src="/img/murmur-welcome.webp" alt="" width="230">
+  <h1>Step 1: let this browser in</h1>
+  <p class="muted">Say the code and Murmur will open the way.</p>
+  <form id="join-form">
+    <label>Code<input id="join-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" required></label>
+    <label>Name for this device<input id="join-name" maxlength="40" autocomplete="off" required></label>
+    <button class="btn" type="submit">Enter</button>
+    <p class="error" id="join-error" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><img src="/img/wordmark.webp" alt="Warren" width="192"></div>
+    <nav id="nav" aria-label="Pages">
+      <button data-view="burrows"><img src="/icon.png" alt="">Burrows</button>
+      <button data-view="drops"><img src="/img/nav-drops.webp" alt="">Drops</button>
+      <button data-view="tracks"><img src="/img/nav-tracks.webp" alt="">Tracks</button>
+      <button data-view="keys" data-owner><img src="/img/nav-keys.webp" alt="">Keys</button>
+    </nav>
+    <div class="hub-state" id="hub-state" role="status"><i></i><span>Listening</span></div>
+  </aside>
+  <main class="main">
+    <div id="lost" class="lost-note" hidden><img src="/img/murmur-listening.webp" alt="" width="84"><div><b>The hub has gone quiet.</b>Murmur is listening for it. Nothing you press will work until it answers.</div></div>
+    <section id="burrows" class="view"><header><h1>Burrows</h1><p>Every device you can control.</p></header><div id="cards" class="cards"></div></section>
+
+    <section id="drops" class="view"><header><h1>Drops</h1><p>Text and files between devices. They wait for anyone asleep, and rot after 30 days.</p></header>
+      <form id="drop-form" class="card stitched">
+        <label>Send to<select id="drop-to"></select></label>
+        <label>Message or link<textarea id="drop-text" rows="3" placeholder="Leave something at the entrance"></textarea></label>
+        <div class="row"><button class="btn" type="submit">Send</button><label class="btn ghost file">Send files<input id="drop-files" type="file" multiple></label><span id="drop-progress" class="muted" role="status"></span></div>
+      </form>
+      <div id="drop-list" class="list"></div>
+    </section>
+
+    <section id="tracks" class="view"><header class="with-art"><img src="/img/murmur-tracks.webp" alt="" width="150"><div><h1>Tracks</h1><p>Who did what, and whether it worked. Nothing moves down here without leaving some.</p></div></header><div id="track-list" class="list"></div></section>
+
+    <section id="keys" class="view"><header class="with-art"><img src="/img/murmur-key.webp" alt="" width="110"><div><h1>Keys</h1><p>Let a device in, or shut it out for good.</p></div></header>
+      <form id="code-form" class="card stitched">
+        <fieldset><legend>What may the new device do?</legend>
+          <label class="pick"><input type="radio" name="role" value="device" checked><span><b>Can be controlled</b>For the PC app and gadgets. It cannot control anything else.</span></label>
+          <label class="pick"><input type="radio" name="role" value="remote"><span><b>Can control others</b>For your phone or another browser.</span></label>
+          <label class="pick"><input type="radio" name="role" value="owner"><span><b>Owner</b>Can also add and remove devices.</span></label>
+        </fieldset>
+        <div class="row"><button class="btn" type="submit">Make a code</button><output id="code-out" hidden></output></div>
+      </form>
+      <div id="key-list" class="list"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="ask"><form method="dialog"><h2 id="ask-title"></h2><p id="ask-text"></p><label id="ask-label" hidden><span></span><input id="ask-input" maxlength="40" autocomplete="off"></label><label id="ask-kind" hidden>Picture<select id="ask-select"></select></label><div class="row end"><button class="btn ghost" value="no" formnovalidate>Cancel</button><button class="btn" id="ask-yes" value="yes"></button></div></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>
